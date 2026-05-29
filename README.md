@@ -1,130 +1,249 @@
-# Claude Skills Repository
+# Claude Skills for VS Code Copilot
 
-This repository collects reusable Claude skills for accessibility review, prototype critique, design analysis, and related workflows.
+A comprehensive collection of reusable skills for VS Code Copilot, focusing on accessibility review, design critique, UX analysis, and frontend code quality.
 
-## Inventory
+## 📦 Collections
 
-- Implemented skills/packages: 36 total (`34` `.skill` files and `2` `SKILL.md` packages)
-- Accessibility skills: 33
-- Cowork review skill packages: 2
-- Design skill packages: 1
-- Planned skill directories already scaffolded in the repo: 10
+### Accessibility Skills (`accessibility-skills-complete/`)
 
-## Collection Summary
+Production-ready accessibility skill suite organized by workflow stage with **33 specialized skills**.
 
-| Collection | Status | Packaged skills | Notes |
-|------------|--------|-----------------|-------|
-| `accessibility-skills-complete/` | Active | 33 `.skill` archives | Accessibility-focused suite organized by workflow stage |
-| `cowork-agent-audit/` | Active | 1 `SKILL.md` package | Standalone multi-reviewer prototype audit package |
-| `cowork-skills/cowork-agent-audit/` | Active | 1 `SKILL.md` package | Namespaced copy of the cowork audit package |
-| `design-skills/` | Active | 1 `.skill` archive | Currently includes the Futures Wheel template plus scaffolded concept directories |
-| `other/` | Scaffolded | 0 packaged skills | Miscellaneous concept directories only |
+#### Strategy (3 skills)
+- **accessibility-advisor** - Build business case for accessibility, ROI framing, legal risk assessment
+- **futures-wheel** - Second-order consequence analysis for design decisions
+- **wcag-checklist** - WCAG 2.1/2.2 compliance checklist generator
 
-## Implemented Collections
+#### Audit (18 skills)
+- **full-accessibility-audit** - Comprehensive WCAG audit across all criteria
+- **accessibility-audit** - Design-layer accessibility review
+- **accessibility-code** - Code-level accessibility implementation review
+- **accessibility-copy** - Content and copywriting accessibility
+- **accessible-forms** - Form accessibility specialist
+- **accessible-tables** - Data table accessibility
+- **alt-text-generator** - Context-aware alt text generation
+- **cognitive-accessibility** - Cognitive load and readability analysis
+- **contrast-checker** - Color contrast WCAG compliance
+- **design-review-cowork** - Multi-agent design review coordination
+- **design-system-drift** - Design system consistency auditor
+- **disability-testing** - Disability simulation and testing guidance
+- **keyboard-focus-auditor** - Keyboard navigation and focus management
+- **mobile-touch-auditor** - Mobile and touch accessibility
+- **motion-auditor** - Animation and motion sensitivity
+- **pdf-document-accessibility** - PDF accessibility compliance
+- **video-media-accessibility** - Video and media accessibility
+- **wcag-compliance-auditor** - WCAG compliance verification
 
-### `accessibility-skills-complete/`
+#### Audience (3 skills)
+- **dei-auditor** - DEI and inclusive language review
+- **kids-ux-auditor** - Child-friendly UX patterns
+- **older-audiences-auditor** - Senior-friendly design patterns
 
-Production-ready accessibility skill suite organized by workflow stage. See `accessibility-skills-complete/README.md` for the deeper guide.
+#### Ethics (4 skills)
+- **ai-transparency-auditor** - AI transparency and disclosure
+- **black-mirror-auditor** - Ethical technology impact assessment
+- **gamification-auditor** - Ethical gamification review
+- **privacy-first-auditor** - Privacy-first design patterns
 
-#### `strategy/` (3 skills)
-- `accessibility-advisor`
-- `futures-wheel`
-- `wcag-checklist`
+#### Test (3 skills)
+- **a11y-test-plan** - Accessibility test plan generator
+- **playwright-accessibility-auditor** - Playwright accessibility test generation
+- **screen-reader-scripting** - Screen reader test script generator
 
-#### `audit/` (18 skills)
-- `full-accessibility-audit`
-- `accessibility-audit`
-- `accessibility-code`
-- `accessibility-copy`
-- `accessible-forms`
-- `accessible-tables`
-- `alt-text-generator`
-- `cognitive-accessibility`
-- `contrast-checker`
-- `design-review-cowork`
-- `design-system-drift`
-- `disability-testing`
-- `keyboard-focus-auditor`
-- `mobile-touch-auditor`
-- `motion-auditor`
-- `pdf-document-accessibility`
-- `video-media-accessibility`
-- `wcag-compliance-auditor`
+#### Handoff (2 skills)
+- **accessibility-annotations** - Design handoff accessibility annotations
+- **design-handoff** - Complete design handoff documentation
 
-#### `audience/` (3 skills)
-- `dei-auditor`
-- `kids-ux-auditor`
-- `older-audiences-auditor`
+### Multi-Agent Design Review (`cowork-agent-audit/`)
 
-#### `ethics/` (4 skills)
-- `ai-transparency-auditor`
-- `black-mirror-auditor`
-- `gamification-auditor`
-- `privacy-first-auditor`
+Comprehensive prototype review system using specialized agents:
 
-#### `test/` (3 skills)
-- `a11y-test-plan`
-- `playwright-accessibility-auditor`
-- `screen-reader-scripting`
+- **accessibility** - WCAG compliance and assistive technology expert
+- **ux-designer** - User flows, information architecture, visual hierarchy
+- **frontend** - Code quality, performance, component architecture
+- **design-critic** - Strategic alignment, competitive positioning, business impact
+- **orchestrator** - Synthesizes findings into actionable report
 
-#### `handoff/` (2 skills)
-- `accessibility-annotations`
-- `design-handoff`
+See `cowork-agent-audit/AGENTS.md` for agent definitions.
 
-### `cowork-agent-audit/`
+### Design Skills (`design-skills/`)
 
-Installable multi-perspective review package for prototypes and UI implementation work.
+- **futures-wheel** - Strategic foresight and consequence mapping
 
-- Skill package: `design-review-cowork`
-- Core reviewer modules: `ux-designer`, `accessibility`, `frontend`, `design-critic`, `orchestrator`
-- Additional specialist modules in this copy: `brand-consistency`, `business-strategy`, `performance`
+## 🚀 Installation & Usage
 
-### `cowork-skills/cowork-agent-audit/`
+### For VS Code Copilot
 
-Namespaced copy of the cowork review package for teams that want it grouped under `cowork-skills/`.
+1. **Copy skills to your project**:
+   ```bash
+   # Copy all accessibility skills
+   cp -r accessibility-skills-complete/ /path/to/your/project/.github/copilot/
+   
+   # Or copy specific skills
+   cp -r accessibility-skills-complete/audit/accessibility-audit /path/to/your/project/.github/copilot/
+   ```
 
-- Skill package: `design-review-cowork`
-- Included reviewer modules in this copy: `accessibility`, `brand-consistency`, `design-critic`, `frontend`, `orchestrator`
+2. **Copy agent definitions**:
+   ```bash
+   # Copy the multi-agent review system
+   cp cowork-agent-audit/AGENTS.md /path/to/your/project/.github/copilot/
+   cp cowork-agent-audit/SKILL.md /path/to/your/project/.github/copilot/
+   ```
 
-### `design-skills/`
+3. **Skills are auto-discovered**: VS Code Copilot will automatically discover any `SKILL.md` files in:
+   - `.github/copilot/`
+   - Root directory
+   - Any subdirectories
 
-Early-stage design skill collection with one packaged template and several scaffolded concept folders.
+4. **Invoke skills in Copilot Chat**:
+   ```
+   @workspace Use the accessibility-audit skill to review this component
+   ```
+   
+   ```
+   @workspace Run the full-accessibility-audit on the current page
+   ```
 
-#### Packaged skills
-- `futures-wheel`
+### Skill Structure
 
-## Planned Skill Directories
+Each skill directory contains:
+- `SKILL.md` - Main skill file with YAML frontmatter and instructions
 
-These folders already exist in the repository, but they do not currently contain packaged `.skill` or `SKILL.md` files.
+Example frontmatter:
+```yaml
+---
+name: accessibility-audit
+description: Audit designs, Figma files, screenshots, or UI descriptions for accessibility issues. Use this skill whenever the user shares a design or asks about WCAG compliance.
+category: audit
+related-skills: contrast-checker, keyboard-focus-auditor, wcag-compliance-auditor
+---
+```
 
-### `design-skills/`
-- `black-mirror-auditor`
-- `case-study-writer`
-- `dark-pattern-detector`
-- `design-critique`
-- `design-system-auditor`
-- `ethical-lean-design`
-- `gamification-auditor`
-- `research-synthesis`
+### Using AGENTS.md
 
-### `other/`
-- `linkedin-writer`
-- `prompt-engineer`
+The `AGENTS.md` file defines multiple specialized agents for coordinated reviews:
 
-## Usage
+1. **Place in your project**:
+   ```bash
+   cp cowork-agent-audit/AGENTS.md /path/to/your/project/.github/copilot/
+   ```
 
-Use these collections when you want focused Claude expertise for:
+2. **Invoke in Copilot Chat**:
+   ```
+   @workspace Review this React component using the accessibility, ux-designer, and frontend agents
+   ```
 
-- accessibility strategy, audits, testing, and handoff
-- prototype and frontend design reviews
-- future design-system and research-oriented skill expansion
+## 📋 Skill Categories
 
-## Where To Start
+| Category | Purpose | When to Use |
+|----------|---------|-------------|
+| **Strategy** | Planning, business case, compliance roadmaps | Before starting accessibility work |
+| **Audit** | Evaluation, compliance checking, issue identification | During design/development review |
+| **Audience** | Specialized audience considerations | For targeted user groups |
+| **Ethics** | Ethical implications, privacy, transparency | For sensitive features or AI integration |
+| **Test** | Test generation, validation, automation | Before QA or deployment |
+| **Handoff** | Documentation, annotations, developer handoff | During design-to-dev transition |
 
-- Start with `accessibility-skills-complete/README.md` if you want the full accessibility suite with category-by-category detail.
-- Start with `cowork-agent-audit/README.md` if you want a guided, multi-perspective prototype review workflow.
-- Use the root README as the inventory view: what is packaged today, what is duplicated in namespaced form, and what is still only scaffolded.
+## 🎯 Common Workflows
 
-## Contributing
+### Workflow 1: New Feature Accessibility Review
 
-Contributions are welcome. Please keep new skills grouped by collection, include clear documentation, and update this README whenever the repository inventory changes.
+```bash
+1. @workspace Use accessibility-advisor to plan our accessibility approach
+2. [Design work happens]
+3. @workspace Use accessibility-audit to review this design
+4. @workspace Use contrast-checker to verify all color combinations
+5. @workspace Use accessibility-annotations to document for developers
+6. [Development happens]
+7. @workspace Use accessibility-code to review implementation
+8. @workspace Use a11y-test-plan to generate test cases
+```
+
+### Workflow 2: Comprehensive Prototype Review
+
+```bash
+1. @workspace Use the design-review-cowork skill with all agents
+   [Accessibility, UX Designer, Frontend Engineer, Design Critic, Orchestrator]
+2. Review the unified report
+3. Implement fixes following Claude-Code-ready instructions
+4. Verify with testing checklist
+```
+
+### Workflow 3: WCAG Compliance Audit
+
+```bash
+1. @workspace Use wcag-checklist to generate compliance checklist
+2. @workspace Use full-accessibility-audit for comprehensive review
+3. @workspace Use specific auditors as needed:
+   - keyboard-focus-auditor
+   - contrast-checker
+   - accessible-forms
+4. @workspace Use a11y-test-plan to create verification tests
+```
+
+## 🔧 Customization
+
+### Adding Your Own Skills
+
+1. Create a new directory:
+   ```bash
+   mkdir -p my-project/.github/copilot/my-custom-skill
+   ```
+
+2. Create `SKILL.md`:
+   ```markdown
+   ---
+   name: my-custom-skill
+   description: Description of when and how to use this skill
+   category: custom
+   ---
+   
+   # My Custom Skill
+   
+   Your skill instructions here...
+   ```
+
+3. Skills are automatically discovered by VS Code Copilot
+
+### Modifying Existing Skills
+
+1. Copy the skill directory to your project
+2. Edit `SKILL.md` to customize behavior
+3. Add project-specific context or standards
+
+## 📚 Documentation
+
+Each skill collection includes:
+- `README.md` - Collection overview and inventory
+- Individual `SKILL.md` files - Skill-specific documentation
+- `AGENTS_GUIDE.md` (for cowork-agent-audit) - Multi-agent usage guide
+- `INSTALLATION.md` - Detailed setup instructions
+- Example reports and outputs
+
+## 🤝 Contributing
+
+To add new skills to this repository:
+
+1. Create skill directory: `category/skill-name/`
+2. Create `SKILL.md` with proper frontmatter
+3. Include clear description of when to trigger the skill
+4. Add examples and expected outputs
+5. Update this README with the new skill
+
+## 📖 Learning Resources
+
+- [VS Code Copilot Skills Documentation](https://code.visualstudio.com/docs/copilot/copilot-customization)
+- [WCAG 2.1 Guidelines](https://www.w3.org/WAI/WCAG21/quickref/)
+- [WCAG 2.2 Guidelines](https://www.w3.org/WAI/WCAG22/quickref/)
+- [ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/)
+
+## 📄 License
+
+Individual skills may have their own licensing. Check each skill directory for details.
+
+## 🏷️ Version
+
+Current version: 2.0.0 (VS Code Copilot compatible)
+
+**Changelog**:
+- 2.0.0: Migrated from `.skill` archives to VS Code Copilot `SKILL.md` format
+- 1.0.0: Initial release with `.skill` archive format
